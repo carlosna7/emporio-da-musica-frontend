@@ -101,7 +101,7 @@ body.tema-loja { background: #fff; }
   display: flex; flex-direction: column;
 }
 .destaque-rotulo { font-weight: 700; color: var(--madeira); font-size: 0.9rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; }
-.destaque-desenho { height: 260px; width: 100%; margin: 10px auto 16px; }
+.destaque-desenho { height: 220px; width: 100%; margin: 10px auto 16px; }
 img.destaque-desenho { object-fit: contain; mix-blend-mode: multiply; }
 .vitrine-destaque h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.2; }
 

@@ -8,11 +8,23 @@ export const FOTOS = {
     "licenca": "CC BY-SA 2.0 DE",
     "pagina": "https://commons.wikimedia.org/wiki/File:Classical_Guitar_two_views2.png"
   },
-  "torres": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Guitarra_de_Torres.jpg/500px-Guitarra_de_Torres.jpg",
-    "autor": "Aleix herreras2",
+  "classico2": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Classical_Guitar.jpg/500px-Classical_Guitar.jpg",
+    "autor": "David Chavanel",
     "licenca": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Guitarra_de_Torres.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Classical_Guitar.jpg"
+  },
+  "hd28": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Martin_HD28.jpg/500px-Martin_HD28.jpg",
+    "autor": "Maxo",
+    "licenca": "CC BY-SA 2.5",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Martin_HD28.jpg"
+  },
+  "ovation2": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Ovation_acoustic_guitar.jpg/500px-Ovation_acoustic_guitar.jpg",
+    "autor": "Yasu",
+    "licenca": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ovation_acoustic_guitar.jpg"
   },
   "folk": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Gibson_SJ200.jpg/500px-Gibson_SJ200.jpg",
@@ -159,10 +171,10 @@ export function chaveDaFoto(produto) {
       return 'piano';
     default: {
       const eletrico = nome.includes('elétrico');
-      if (nome.includes('nylon') || nome.includes('7 cordas')) return eletrico ? 'classico' : alterna(produto.id, ['classico', 'torres']);
-      if (eletrico) return 'ovation';
-      if (nome.includes('dreadnought')) return alterna(produto.id, ['dread', 'folk']);
-      return alterna(produto.id, ['folk', 'dread']);
+      if (nome.includes('nylon') || nome.includes('7 cordas')) return eletrico ? 'classico2' : alterna(produto.id, ['classico', 'classico2']);
+      if (eletrico) return alterna(produto.id, ['ovation2', 'ovation']);
+      if (nome.includes('dreadnought')) return alterna(produto.id, ['hd28', 'dread']);
+      return alterna(produto.id, ['hd28', 'folk']);
     }
   }
 }
