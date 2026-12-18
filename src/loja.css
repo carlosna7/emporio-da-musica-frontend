@@ -102,7 +102,7 @@ body.tema-loja { background: #fff; }
 }
 .destaque-rotulo { font-weight: 700; color: var(--madeira); font-size: 0.9rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; }
 .destaque-desenho { height: 220px; width: 100%; margin: 10px auto 16px; }
-img.destaque-desenho { object-fit: contain; mix-blend-mode: multiply; }
+.vitrine-destaque img.destaque-desenho { height: 220px; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .vitrine-destaque h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* Ilustrações de produto */
@@ -251,7 +251,7 @@ img.destaque-desenho { object-fit: contain; mix-blend-mode: multiply; }
   .vitrine { grid-template-columns: 1fr; }
   .vitrine-destaque { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
   .destaque-rotulo { width: 100%; }
-  .destaque-desenho { height: 120px; margin: 0; }
+  .destaque-desenho, .vitrine-destaque img.destaque-desenho { height: 140px; width: 110px; margin: 0; }
   .vantagens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vantagens li:nth-child(3) { border-left: 0; }
   .vantagens li:nth-child(n + 3) { border-top: 1px solid var(--borda); }
