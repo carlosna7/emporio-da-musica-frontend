@@ -1,61 +1,264 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Heart, Instagram, MapPin, Menu, MessageCircle, Minus, Music2, Search, Send, ShoppingBag, SlidersHorizontal, X, RotateCcw, Phone, Mail, ChevronRight } from 'lucide-react';
+import { ArrowUp, BookOpen, Github, Headset, Package, RotateCcw, Search, Tag } from 'lucide-react';
 import './style.css';
 
-const categories = [
-  {name:'Todos',icon:'✦'}, {name:'Violões',icon:'🎸'}, {name:'Guitarras',icon:'🎸'}, {name:'Teclados',icon:'🎹'}, {name:'Baterias',icon:'🥁'}, {name:'Sopro',icon:'🎷'}, {name:'Cordas',icon:'🎻'}, {name:'Baixos',icon:'🎸'}, {name:'Ukuleles',icon:'🪕'}
-];
-const products = [
- {id:1,name:'Violões acústicos',subtitle:'Encontre o som que combina com você',cat:'Violões',emoji:'🎸',tone:'peach',tag:'Cordas e emoção'},
- {id:2,name:'Guitarras elétricas',subtitle:'Sua personalidade em cada riff',cat:'Guitarras',emoji:'🎸',tone:'mint',tag:'Energia no palco'},
- {id:3,name:'Teclados musicais',subtitle:'Explore novas possibilidades sonoras',cat:'Teclados',emoji:'🎹',tone:'lavender',tag:'Para criar sem limites'},
- {id:4,name:'Baterias acústicas',subtitle:'Sinta o ritmo de verdade',cat:'Baterias',emoji:'🥁',tone:'sand',tag:'A batida começa aqui'},
- {id:5,name:'Instrumentos de sopro',subtitle:'Coloque sentimento em cada nota',cat:'Sopro',emoji:'🎷',tone:'blue',tag:'Melodias inesquecíveis'},
- {id:6,name:'Cordas orquestrais',subtitle:'Tradição, técnica e sensibilidade',cat:'Cordas',emoji:'🎻',tone:'rose',tag:'Clássicos atemporais'},
- {id:7,name:'Baixos elétricos',subtitle:'A base de toda grande música',cat:'Baixos',emoji:'🎸',tone:'olive',tag:'Graves marcantes'},
- {id:8,name:'Ukuleles',subtitle:'Pequenos no tamanho, enormes no som',cat:'Ukuleles',emoji:'🪕',tone:'cream',tag:'Leve alegria junto'}
-];
-const faq = [
- {q:'Qual é o horário da loja?',a:'Funcionamos de segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 13h. Domingos e feriados: fechado. Em datas especiais, os horários podem mudar.'},
- {q:'Quais são as formas de pagamento?',a:'Aceitamos PIX (5% de desconto sobre o preço de tabela, não cumulativo com promoções), débito, crédito e boleto. O cartão pode ser parcelado em até 12x sem juros, respeitando o valor mínimo de cada faixa de parcelas.'},
- {q:'Como funcionam as entregas?',a:'Na região metropolitana de Campo Grande, pedidos acima de R$ 500 têm frete grátis; abaixo disso, o frete é de R$ 35, com prazo de 1 a 3 dias úteis. Para outras cidades, usamos PAC, SEDEX e Jadlog; valores dependem da cotação.'},
- {q:'Posso devolver uma compra online?',a:'Compras online podem ser devolvidas por arrependimento em até 7 dias corridos após o recebimento, conforme as condições da política da loja. O frete de devolução por arrependimento é pago pela loja.'},
- {q:'Onde fica a loja?',a:'Estamos na Rua 14 de Maio, 3200, Centro, Campo Grande – MS, CEP 79202-333. Ficaremos felizes em receber você!'},
- {q:'Vocês vendem acessórios?',a:'Trabalhamos exclusivamente com instrumentos musicais. Não comercializamos cordas avulsas, palhetas, cabos, cases, pedais ou amplificadores.'}
-];
-function Logo({light=false}) {return <a href="#inicio" className={'brand '+(light?'brand-light':'')} aria-label="Empório da Música — início"><span className="brand-symbol"><Music2 size={24} strokeWidth={2.5}/></span><span className="brand-text"><strong>EMPÓRIO<span>DA</span>MÚSICA</strong><small>SUA MÚSICA COMEÇA AQUI</small></span></a>}
-// A conversa fica só no navegador: a API não guarda estado e recebe o histórico a cada pergunta.
-const CHAT_KEY='emporio-chat';
-const BOAS_VINDAS={from:'bot',text:'Oi! 👋 Eu sou o Emilio, atendente virtual da Empório da Música. Posso ajudar com instrumentos, preços, pedidos e políticas da loja.'};
-const ERRO_CHAT='Não consegui falar com o atendimento agora. Tente de novo em instantes ou chame a equipe no WhatsApp (67) 3341-4444.';
-const conversaNova=()=>({messages:[BOAS_VINDAS],historico:[],conversaId:null});
-function lerConversa(){try{const c=JSON.parse(localStorage.getItem(CHAT_KEY));if(c?.messages?.length&&Array.isArray(c.historico))return c}catch{}return conversaNova()}
-function Texto({text}){return text.split(/(\*\*[^*]+\*\*)/g).map((p,i)=>p.startsWith('**')&&p.endsWith('**')?<strong key={i}>{p.slice(2,-2)}</strong>:p)}
-function Chat({open,setOpen}) {
- const [conversa,setConversa]=useState(lerConversa); const {messages}=conversa;
- const [draft,setDraft]=useState(''); const [loading,setLoading]=useState(false); const bottom=useRef(null);
- useEffect(()=>{bottom.current?.scrollIntoView({behavior:'smooth',block:'nearest'})},[messages,open,loading]);
- useEffect(()=>{try{localStorage.setItem(CHAT_KEY,JSON.stringify(conversa))}catch{}},[conversa]);
- async function send(text){const value=(text||draft).trim();if(!value||loading)return;setDraft('');setLoading(true);setConversa(c=>({...c,messages:[...c.messages,{from:'user',text:value}]}));
-  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagem:value,historico:conversa.historico.slice(-40),...(conversa.conversaId&&{conversa_id:conversa.conversaId})})});if(!r.ok)throw new Error(r.status);const d=await r.json();setConversa(c=>({messages:[...c.messages,{from:'bot',text:d.resposta}],historico:[...c.historico,...d.historico],conversaId:d.conversa_id}))}
-  catch{setConversa(c=>({...c,messages:[...c.messages,{from:'bot',text:ERRO_CHAT}]}))}
-  finally{setLoading(false)}}
- return <><button className="chat-fab" onClick={()=>setOpen(!open)} aria-label={open?'Fechar chat':'Abrir atendimento'}>{open?<X size={26}/>:<MessageCircle size={26}/>}<span className="chat-fab-dot"/></button>{open&&<section className="chat-panel" aria-label="Chat com o Emilio"><div className="chat-top"><div className="chat-avatar"><Music2 size={21}/></div><div><strong>Emilio • Empório da Música</strong><small><span className="online-dot"/> Atendente virtual</small></div><button className="icon-button close-chat" onClick={()=>setConversa(conversaNova())} disabled={loading} aria-label="Nova conversa" title="Nova conversa"><RotateCcw size={17}/></button><button className="icon-button close-chat" onClick={()=>setOpen(false)} aria-label="Fechar"><X size={20}/></button></div><div className="chat-disclaimer">Atendimento com IA • pode cometer erros. Não envie senhas nem dados de cartão.</div><div className="chat-messages" aria-live="polite">{messages.map((m,i)=><div key={i} className={'bubble '+m.from}><Texto text={m.text}/></div>)}{loading&&<div className="bubble bot typing">Emilio está digitando…</div>}<div ref={bottom}/></div>{messages.length===1&&<div className="chat-quick">{['Violões até R$ 1.000','Formas de pagamento','Status do meu pedido'].map(q=><button key={q} onClick={()=>send(q)}>{q}</button>)}</div>}<form className="chat-compose" onSubmit={e=>{e.preventDefault();send()}}><input value={draft} onChange={e=>setDraft(e.target.value)} maxLength={1000} placeholder="Escreva sua mensagem..." aria-label="Mensagem"/><button type="submit" disabled={loading||!draft.trim()} aria-label="Enviar mensagem"><Send size={18}/></button></form></section>}</>
-}
-function App(){const [category,setCategory]=useState('Todos');const [search,setSearch]=useState('');const [searchOpen,setSearchOpen]=useState(false);const [mobileMenu,setMobileMenu]=useState(false);const [chatOpen,setChatOpen]=useState(false);const [activeProduct,setActiveProduct]=useState(null);const [faqOpen,setFaqOpen]=useState(0);
- const filtered=products.filter(p=>(category==='Todos'||p.cat===category)&&`${p.name} ${p.subtitle} ${p.cat}`.toLowerCase().includes(search.toLowerCase()));
- const chooseCategory=c=>{setCategory(c);setMobileMenu(false);document.getElementById('catalogo')?.scrollIntoView({behavior:'smooth'})};
- return <><div className="announcement"><span>Há mais de 15 anos conectando pessoas à música</span><span className="announcement-right"><MapPin size={13}/> Campo Grande, MS</span></div><header className="header"><div className="container header-inner"><Logo/><nav className={mobileMenu?'nav nav-open':'nav'} aria-label="Menu principal"><a onClick={()=>setMobileMenu(false)} href="#inicio">Início</a><a onClick={()=>setMobileMenu(false)} href="#catalogo">Instrumentos</a><a onClick={()=>setMobileMenu(false)} href="#sobre">Nossa história</a><a onClick={()=>setMobileMenu(false)} href="#informacoes">Informações</a></nav><div className="header-actions"><button className="header-search icon-button" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Buscar instrumentos"><Search size={20}/></button><button className="contact-button" onClick={()=>setChatOpen(true)}><MessageCircle size={17}/> Fale conosco</button><button className="mobile-toggle icon-button" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Abrir menu">{mobileMenu?<X/>:<Menu/>}</button></div></div>{searchOpen&&<div className="search-drop"><div className="container search-drop-inner"><Search size={19}/><input autoFocus placeholder="O que você gostaria de tocar?" value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>e.key==='Enter'&&document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})}/><button onClick={()=>{setSearchOpen(false);document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})}}>Ver resultados <ArrowRight size={16}/></button></div></div>}</header>
- <main><section className="hero" id="inicio"><div className="hero-noise"/><div className="container hero-inner"><div className="hero-copy"><div className="eyebrow light">Bem-vindo ao seu lugar na música</div><h1>Todo grande som <em>começa</em> com uma escolha.</h1><p>Do primeiro acorde ao próximo grande show. Encontre o instrumento que combina com sua história.</p><div className="hero-buttons"><a className="btn btn-primary" href="#catalogo">Explorar instrumentos <ArrowUpRight size={19}/></a><a className="btn btn-outline" href="#sobre">Conheça a loja <ArrowRight size={18}/></a></div><div className="hero-proof"><div><strong>Desde 2008</strong><span>Compartilhando a paixão pela música</span></div></div></div><div className="hero-art" aria-hidden="true"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-disc disc-back"/><div className="hero-disc disc-front"/><div className="hero-guitar">🎸</div><div className="hero-note note-one">♪</div><div className="hero-note note-two">♫</div><div className="hero-label"><span className="label-mark">✳</span><span>ENCONTRE<br/><strong>SEU SOM.</strong></span></div></div></div><div className="hero-side">EXPLORE · CRIE · TOQUE · REPITA</div></section>
- <section className="benefits"><div className="container benefits-inner"><div><span><strong>Entrega regional</strong><small>Frete grátis acima de R$ 500 na região metropolitana</small></span></div><div><span><strong>Até 12x sem juros</strong><small>Conforme as condições de parcelamento</small></span></div><div><span><strong>Compra com confiança</strong><small>Garantia e atendimento especializado</small></span></div><div><span><strong>Estamos com você</strong><small>Atendimento feito por quem ama música</small></span></div></div></section>
- <section className="section catalog-section" id="catalogo"><div className="container"><div className="section-top"><div><div className="eyebrow">Encontre seu instrumento</div><h2>Qual vai ser o seu <em>próximo som?</em></h2><p>Explore o universo de possibilidades que a música oferece.</p></div><div className="section-top-decoration">MAKE SOME<br/><strong>NOISE<span>✳</span></strong></div></div><div className="category-nav" aria-label="Filtrar instrumentos">{categories.map(c=><button key={c.name} className={'category-pill '+(category===c.name?'selected':'')} onClick={()=>chooseCategory(c.name)}><span>{c.icon}</span>{c.name}</button>)}</div><div className="catalog-meta"><span><strong>{filtered.length}</strong> categorias em destaque</span><span><SlidersHorizontal size={15}/> Catálogo demonstrativo</span></div><div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><button className={'product-visual '+p.tone} onClick={()=>setActiveProduct(p)} aria-label={'Conhecer '+p.name}><span className="product-watermark">♪</span><span className="product-emoji">{p.emoji}</span><span className="product-corner">↗</span></button><div className="product-content"><span className="product-tag">{p.tag}</span><h3>{p.name}</h3><p>{p.subtitle}</p><button className="product-link" onClick={()=>setActiveProduct(p)}>Conhecer categoria <ArrowRight size={16}/></button></div></article>)}</div>{filtered.length===0&&<div className="empty-state">Nenhum instrumento encontrado. Tente outra busca. <button onClick={()=>{setCategory('Todos');setSearch('')}}>Limpar filtros</button></div>}<div className="catalog-footnote">As categorias são ilustrativas. Preços, modelos e disponibilidade serão exibidos após a integração com o catálogo real.</div></div></section>
- <section className="story" id="sobre"><div className="container story-inner"><div className="story-art"><div className="story-art-ring"/><div className="story-art-icon">♫</div><div className="story-stamp"><strong>2008</strong><span>O INÍCIO DE<br/>UMA HISTÓRIA</span></div><div className="story-sticker">FEITO PARA<br/><b>QUEM SENTE.</b></div></div><div className="story-copy"><div className="eyebrow">Muito além das notas</div><h2>A música nos <em>move.</em><br/>E move você também.</h2><p>Desde 2008, a Empório da Música faz parte da história de músicos em Campo Grande e em toda a região Centro-Oeste.</p><p>Acreditamos que todo mundo merece encontrar seu próprio som. Por isso, reunimos instrumentos para quem está dando os primeiros passos e para quem já vive a música todos os dias.</p><div className="story-stats"><div><strong>2008</strong><span>Ano de fundação</span></div><div><strong>300+</strong><span>Instrumentos no catálogo*</span></div><div><strong>100%</strong><span>Paixão por música</span></div></div><small>*Quantidade informada no manual da loja; sujeita a alterações.</small></div></div></section>
- <section className="section information" id="informacoes"><div className="container"><div className="center-head"><div className="eyebrow">Tudo o que você precisa saber</div><h2>Comprar bem também é <em>estar informado.</em></h2><p>Informações úteis para sua jornada musical.</p></div><div className="info-grid"><article className="info-card"><h3>Horários de atendimento</h3><p>Estamos aqui para ajudar você a encontrar seu som.</p><div className="info-lines"><span>Segunda a sexta <b>9h às 18h</b></span><span>Sábado <b>9h às 13h</b></span><span>Domingos e feriados <b>Fechado</b></span></div></article><article className="info-card"><h3>Venha nos visitar</h3><p>Será um prazer receber você em nossa loja.</p><address>Rua 14 de Maio, 3200<br/>Centro, Campo Grande – MS<br/>CEP 79202-333</address><a href="https://www.google.com/maps/search/?api=1&query=Rua+14+de+Maio+3200+Campo+Grande+MS" target="_blank" rel="noreferrer">Como chegar <ArrowUpRight size={16}/></a></article><article className="info-card"><h3>Trocas e devoluções</h3><p>Comprou online e mudou de ideia? Você pode solicitar devolução em até 7 dias corridos após o recebimento, conforme a política.</p><button onClick={()=>{setFaqOpen(3);document.getElementById('faq').scrollIntoView({behavior:'smooth'})}}>Saiba mais <ArrowRight size={16}/></button></article></div></div></section>
- <section className="faq-section" id="faq"><div className="container faq-inner"><div className="faq-copy"><div className="eyebrow">Tire suas dúvidas</div><h2>Uma boa conversa <em>faz toda a diferença.</em></h2><p>Reunimos respostas para algumas das dúvidas mais comuns por aqui.</p><button className="btn btn-dark" onClick={()=>setChatOpen(true)}>Conversar com a gente <MessageCircle size={18}/></button></div><div className="faq-list">{faq.map((item,i)=><div className={'faq-item '+(faqOpen===i?'open':'')} key={item.q}><button onClick={()=>setFaqOpen(faqOpen===i?-1:i)} aria-expanded={faqOpen===i}><span>{item.q}</span>{faqOpen===i?<Minus size={18}/>:<ChevronDown size={18}/>}</button>{faqOpen===i&&<p>{item.a}</p>}</div>)}</div></div></section>
- <section className="cta"><div className="container cta-inner"><div><span>A próxima nota é sua</span><h2>Sua música começa <em>aqui.</em></h2><p>Tem alguma dúvida? Nosso time está pronto para ajudar.</p></div><button className="btn btn-primary" onClick={()=>setChatOpen(true)}>Vamos conversar <ArrowUpRight size={19}/></button><div className="cta-giant" aria-hidden="true">♪</div></div></section></main>
- <footer className="footer"><div className="container footer-main"><div className="footer-brand"><Logo light/><p>Instrumentos para todos os momentos da sua jornada musical. Desde 2008, pertinho de você.</p></div><div><h4>Explore</h4><a href="#inicio">Início</a><a href="#catalogo">Instrumentos</a><a href="#sobre">Nossa história</a><a href="#faq">Dúvidas frequentes</a></div><div><h4>Atendimento</h4><a href="#informacoes">Horários e endereço</a><a href="#faq">Pagamentos e entregas</a><a href="#faq">Trocas e devoluções</a><button onClick={()=>setChatOpen(true)}>Fale com o Emilio</button></div><div><h4>Fale com a loja</h4><p><MapPin size={16}/> Rua 14 de Maio, 3200<br/>Campo Grande – MS</p><p><Phone size={16}/> (67) 3341-4444</p><p><Mail size={16}/> contato@emporiodamusica.com.br</p></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Empório da Música. Projeto demonstrativo.</span><span>Feito com ♡ por quem ama música.</span></div></footer>
- {activeProduct&&<div className="modal-backdrop" onMouseDown={()=>setActiveProduct(null)}><div className="product-modal" role="dialog" aria-modal="true" aria-label={activeProduct.name} onMouseDown={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setActiveProduct(null)} aria-label="Fechar"><X size={20}/></button><div className={'modal-art '+activeProduct.tone}>{activeProduct.emoji}</div><div className="modal-body"><div className="eyebrow">Explore sua música</div><h2>{activeProduct.name}</h2><p>{activeProduct.subtitle}. Nossa equipe pode ajudar a encontrar o instrumento ideal para seu momento.</p><div className="modal-notice">Pergunte ao Emilio, nosso atendente virtual, sobre modelos, preços e estoque.</div><button className="btn btn-dark" onClick={()=>{setActiveProduct(null);setChatOpen(true)}}>Falar com atendimento <MessageCircle size={18}/></button></div></div></div>}
- <Chat open={chatOpen} setOpen={setChatOpen}/></>}
+const REPO_AGENTE = 'https://github.com/carlosna7/chatbot-ai';
+const REPO_INTERFACE = 'https://github.com/carlosna7/emporio-da-musica-frontend';
 
-createRoot(document.getElementById('root')).render(<App/>);
+const SUGESTOES = [
+  'Quais ukuleles vocês têm até R$ 500?',
+  'Quanto fica o Yamaha F310 no PIX?',
+  'Tem algum instrumento em promoção?',
+  'Vocês abrem no sábado?',
+  'Quero saber do meu pedido 5',
+];
+
+// Nomes que a pessoa entende no lugar dos nomes das funções do backend.
+const FERRAMENTAS = {
+  buscar_produtos: { rotulo: 'Catálogo', Icone: Search },
+  detalhes_produto: { rotulo: 'Ficha do produto', Icone: Tag },
+  consultar_pedido: { rotulo: 'Pedido', Icone: Package },
+  consultar_politica: { rotulo: 'Políticas da loja', Icone: BookOpen },
+  encaminhar_atendente: { rotulo: 'Atendente humano', Icone: Headset },
+};
+
+const CHAVE = 'emilio-conversa-v2';
+const ERRO = 'O atendimento não respondeu agora. Envie a mensagem de novo em alguns segundos.';
+const conversaNova = () => ({ mensagens: [], historico: [], conversaId: null });
+
+function lerConversa() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CHAVE));
+    if (Array.isArray(c?.mensagens) && Array.isArray(c?.historico)) return c;
+  } catch {}
+  return conversaNova();
+}
+
+// Markdown mínimo e seguro: negrito, listas com "-" e quebras de linha, sem HTML injetado.
+function Inline({ texto }) {
+  return texto.split(/(\*\*[^*]+\*\*)/g).map((parte, i) =>
+    parte.startsWith('**') && parte.endsWith('**') ? <strong key={i}>{parte.slice(2, -2)}</strong> : parte,
+  );
+}
+function Texto({ texto }) {
+  const blocos = [];
+  for (const linha of texto.split('\n')) {
+    const item = linha.match(/^\s*[-•*]\s+(.*)/);
+    const ultimo = blocos[blocos.length - 1];
+    if (item) {
+      if (ultimo?.tipo === 'lista') ultimo.itens.push(item[1]);
+      else blocos.push({ tipo: 'lista', itens: [item[1]] });
+    } else if (linha.trim()) {
+      blocos.push({ tipo: 'p', texto: linha });
+    }
+  }
+  return blocos.map((b, i) =>
+    b.tipo === 'lista' ? (
+      <ul key={i}>{b.itens.map((t, j) => <li key={j}><Inline texto={t} /></li>)}</ul>
+    ) : (
+      <p key={i}><Inline texto={b.texto} /></p>
+    ),
+  );
+}
+
+const formatoCusto = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 5 });
+
+function Bastidores({ ferramentas = [], uso }) {
+  const unicas = [...new Set(ferramentas)];
+  return (
+    <div className="bastidores" aria-label="O que o Emilio consultou">
+      {unicas.length === 0 ? (
+        <span className="consulta consulta-vazia">Respondeu sem consultar dados</span>
+      ) : (
+        unicas.map((nome) => {
+          const { rotulo, Icone } = FERRAMENTAS[nome] ?? { rotulo: nome, Icone: Search };
+          return <span className="consulta" key={nome}><Icone size={13} aria-hidden="true" />{rotulo}</span>;
+        })
+      )}
+      {uso && (
+        <span className="medida">
+          {(uso.input_tokens + uso.output_tokens).toLocaleString('pt-BR')} tokens
+          {uso.custo_usd != null && <>, US$ {formatoCusto.format(uso.custo_usd)}</>}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function Cordas({ vibrando }) {
+  const espessuras = [1, 1.3, 1.7, 2.2, 2.8, 3.4];
+  return (
+    <svg className={'cordas' + (vibrando ? ' vibrando' : '')} viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+      {espessuras.map((e, i) => (
+        <line key={i} x1="0" x2="600" y1={5 + i * 6.8} y2={5 + i * 6.8} strokeWidth={e} style={{ animationDelay: `${i * 35}ms` }} />
+      ))}
+    </svg>
+  );
+}
+
+function Chat({ entradaRef }) {
+  const [conversa, setConversa] = useState(lerConversa);
+  const [rascunho, setRascunho] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const [vibrando, setVibrando] = useState(false);
+  const fim = useRef(null);
+  const { mensagens } = conversa;
+
+  useEffect(() => { fim.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [mensagens, enviando]);
+  useEffect(() => { try { localStorage.setItem(CHAVE, JSON.stringify(conversa)); } catch {} }, [conversa]);
+  useEffect(() => {
+    const ouvir = (e) => enviar(e.detail);
+    window.addEventListener('emilio:perguntar', ouvir);
+    return () => window.removeEventListener('emilio:perguntar', ouvir);
+  });
+
+  async function enviar(texto) {
+    const valor = (texto ?? rascunho).trim();
+    if (!valor || enviando) return;
+    setRascunho('');
+    setEnviando(true);
+    setConversa((c) => ({ ...c, mensagens: [...c.mensagens, { de: 'cliente', texto: valor }] }));
+    try {
+      const r = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mensagem: valor,
+          historico: conversa.historico.slice(-40),
+          ...(conversa.conversaId && { conversa_id: conversa.conversaId }),
+        }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json();
+      setConversa((c) => ({
+        mensagens: [...c.mensagens, { de: 'emilio', texto: d.resposta, ferramentas: d.ferramentas, uso: d.uso }],
+        historico: [...c.historico, ...d.historico],
+        conversaId: d.conversa_id,
+      }));
+      setVibrando(true);
+      setTimeout(() => setVibrando(false), 900);
+    } catch {
+      setConversa((c) => ({ ...c, mensagens: [...c.mensagens, { de: 'emilio', texto: ERRO, erro: true }] }));
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  function aoDigitar(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); }
+  }
+
+  return (
+    <section className="chat" aria-label="Conversa com o Emilio">
+      <header className="chat-topo">
+        <div>
+          <h2>Emilio</h2>
+          <p>Atendente da Empório da Música</p>
+        </div>
+        <button className="nova" onClick={() => setConversa(conversaNova())} disabled={enviando || mensagens.length === 0}>
+          <RotateCcw size={15} aria-hidden="true" />Nova conversa
+        </button>
+      </header>
+      <Cordas vibrando={vibrando} />
+
+      <div className="mensagens" aria-live="polite">
+        {mensagens.length === 0 && (
+          <div className="vazio">
+            <p className="vazio-titulo">Oi! Eu sou o Emilio.</p>
+            <p>Pergunte sobre instrumentos, preços, formas de pagamento, entrega ou um pedido. Eu consulto a loja antes de responder.</p>
+          </div>
+        )}
+        {mensagens.map((m, i) => (
+          <article key={i} className={'msg msg-' + m.de + (m.erro ? ' msg-erro' : '')}>
+            <div className="balao"><Texto texto={m.texto} /></div>
+            {m.de === 'emilio' && !m.erro && <Bastidores ferramentas={m.ferramentas} uso={m.uso} />}
+          </article>
+        ))}
+        {enviando && (
+          <article className="msg msg-emilio">
+            <div className="balao balao-espera"><span className="ponto" /><span className="ponto" /><span className="ponto" /><span className="sr">Consultando a loja</span></div>
+          </article>
+        )}
+        <div ref={fim} />
+      </div>
+
+      <form className="compositor" onSubmit={(e) => { e.preventDefault(); enviar(); }}>
+        <label htmlFor="mensagem" className="sr">Sua mensagem</label>
+        <textarea
+          id="mensagem"
+          ref={entradaRef}
+          rows={1}
+          value={rascunho}
+          onChange={(e) => setRascunho(e.target.value)}
+          onKeyDown={aoDigitar}
+          placeholder="Escreva sua pergunta"
+          maxLength={1000}
+        />
+        <button type="submit" className="enviar" disabled={!rascunho.trim() || enviando} aria-label="Enviar mensagem">
+          <ArrowUp size={20} aria-hidden="true" />
+        </button>
+      </form>
+    </section>
+  );
+}
+
+function App() {
+  const entradaRef = useRef(null);
+  const perguntar = (texto) => {
+    window.dispatchEvent(new CustomEvent('emilio:perguntar', { detail: texto }));
+    entradaRef.current?.focus();
+  };
+
+  return (
+    <div className="pagina">
+      <header className="barra">
+        <a className="marca" href="/">chatbot-ai</a>
+        <nav className="links">
+          <a href={REPO_AGENTE} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />Código do agente</a>
+          <a href={REPO_INTERFACE} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" />Código da interface</a>
+        </nav>
+      </header>
+
+      <main className="grade">
+        <aside className="lateral">
+          <h1>Um atendente que consulta a loja antes de responder.</h1>
+          <p className="lead">
+            O Emilio atende a Empório da Música, uma loja fictícia de instrumentos em Campo Grande, MS.
+            Ele busca no catálogo, confere estoque e promoções, lê as políticas da loja e verifica pedidos.
+            Embaixo de cada resposta aparece o que ele consultou.
+          </p>
+
+          <h3>Experimente perguntar</h3>
+          <ul className="sugestoes">
+            {SUGESTOES.map((s) => (
+              <li key={s}><button onClick={() => perguntar(s)}>{s}</button></li>
+            ))}
+          </ul>
+
+          <div className="dica">
+            <strong>Para testar pedidos:</strong> use o pedido 5 com o e-mail rafael.pereira@jmail.com.
+            Os clientes e pedidos são fictícios.
+          </div>
+
+          <h3>Como ele funciona</h3>
+          <ul className="como">
+            <li><strong>Ferramentas próprias:</strong> um loop de raciocínio escolhe entre cinco funções, sem framework de agente.</li>
+            <li><strong>Preços no código:</strong> descontos de PIX e promoções são calculados no Python, não pelo modelo.</li>
+            <li><strong>Dados protegidos:</strong> só mostra um pedido depois de conferir o e-mail ou telefone da compra.</li>
+            <li><strong>Passa a vez:</strong> encaminha para uma pessoa quando o caso pede.</li>
+            <li><strong>Medido:</strong> 25 casos de avaliação automática comparam modelos em acerto, custo e tempo.</li>
+          </ul>
+        </aside>
+
+        <Chat entradaRef={entradaRef} />
+      </main>
+
+      <footer className="rodape">
+        Feito por <a href="https://github.com/carlosna7" target="_blank" rel="noreferrer">Carlos Eduardo</a> com Python, FastAPI, React e Vercel.
+      </footer>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
