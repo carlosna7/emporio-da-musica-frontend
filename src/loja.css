@@ -93,7 +93,7 @@ body.tema-loja { background: #fff; }
   display: flex; flex-direction: column;
 }
 .destaque-rotulo { font-weight: 700; color: var(--jacaranda); font-size: 0.9rem; margin: 0; }
-.destaque-desenho { height: 190px; margin: 10px auto 12px; }
+.destaque-desenho { height: 230px; margin: 6px auto 14px; }
 .vitrine-destaque h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* Ilustrações de produto */
@@ -105,7 +105,7 @@ body.tema-loja { background: #fff; }
 .vantagens {
   list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
   padding: 0; margin-top: 24px; margin-bottom: 0; border: 1px solid var(--borda); border-radius: 12px;
-  width: calc(100% - 2 * clamp(16px, 3vw, 32px));
+  width: calc(100% - 2 * clamp(16px, 3vw, 32px)); max-width: calc(1240px - 2 * clamp(16px, 3vw, 32px));
 }
 .vantagens li { display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px; }
 .vantagens li + li { border-left: 1px solid var(--borda); }
@@ -125,7 +125,7 @@ body.tema-loja { background: #fff; }
   background: var(--superficie); border-radius: 12px; aspect-ratio: 1 / 1; display: grid; place-items: center;
   position: relative; margin-bottom: 12px;
 }
-.produto-foto .ilustracao { height: 72%; }
+.produto-foto .ilustracao { height: 66%; }
 .selo { position: absolute; top: 10px; left: 10px; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
 .selo-oferta { background: var(--jacaranda); color: #fff; }
 .selo-aviso { background: var(--latao-claro); color: var(--tinta); }
@@ -170,7 +170,7 @@ body.tema-loja { background: #fff; }
 .loja-fisica {
   margin-top: 64px !important; background: var(--superficie); border-radius: 16px;
   padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px;
-  width: calc(100% - 2 * clamp(16px, 3vw, 32px));
+  width: calc(100% - 2 * clamp(16px, 3vw, 32px)); max-width: calc(1240px - 2 * clamp(16px, 3vw, 32px));
 }
 .loja-fisica h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.03em; margin: 0 0 10px; }
 .loja-fisica p { color: var(--tinta-2); line-height: 1.6; margin: 0; max-width: 40ch; }
@@ -256,3 +256,4 @@ body.tema-loja { background: #fff; }
   .fab, .fab::before, .convite { animation: none; }
   .fab::before { display: none; }
 }
+.bloco { scroll-margin-top: 130px; }
