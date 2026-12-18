@@ -5,6 +5,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const backend = env.BACKEND_URL || 'https://emporio-da-musica-backend.vercel.app';
   return {
+    appType: 'spa',
     server: {
       proxy: {
         '/api/chat': {

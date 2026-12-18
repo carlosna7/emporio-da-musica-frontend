@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --giz: #e6e9ef;
   --papel: #fbfcfd;
   --tinta: #1b2240;
@@ -11,7 +12,6 @@
   --texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
   font-family: var(--texto);
   color: var(--tinta);
-  background: var(--giz);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -86,7 +86,9 @@ a { color: inherit; }
 }
 .chat-topo h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; margin: 0; letter-spacing: -0.02em; }
 .chat-topo p { margin: 2px 0 0; font-size: 0.88rem; color: #b9bfd6; }
+.chat-acoes { display: flex; gap: 6px; }
 .nova {
+  text-decoration: none;
   display: inline-flex; align-items: center; gap: 7px; background: transparent;
   border: 1px solid #4b5478; color: var(--papel); border-radius: 8px; padding: 7px 11px; font-size: 0.86rem;
 }
@@ -171,3 +173,14 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .cordas.vibrando line, .ponto { animation: none; }
 }
+
+body.tema-atendimento { background: var(--giz); }
+
+/* Chat dentro do balão da loja */
+.chat-compacto { position: static; height: min(620px, calc(100vh - 120px)); min-height: 0; border-radius: 18px; box-shadow: 0 18px 50px rgba(27, 34, 64, 0.28); }
+.chat-compacto .chat-topo { padding: 14px 14px 8px 18px; }
+.chat-compacto .chat-topo h2 { font-size: 1.2rem; }
+.chat-compacto .cordas { height: 40px; padding: 0 18px; }
+.chat-compacto .mensagens { padding: 18px 16px 6px; }
+.chat-compacto .msg { max-width: 92%; }
+.chat-compacto .nova { padding: 7px; }
