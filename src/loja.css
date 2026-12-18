@@ -102,7 +102,7 @@ body.tema-loja { background: #fff; }
 }
 .destaque-rotulo { font-weight: 700; color: var(--madeira); font-size: 0.9rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; }
 .destaque-desenho { height: 220px; width: 100%; margin: 10px auto 16px; }
-.vitrine-destaque img.destaque-desenho { height: 220px; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.vitrine-destaque img.destaque-desenho { position: static; height: 260px; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .vitrine-destaque h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* Ilustrações de produto */
@@ -136,7 +136,7 @@ body.tema-loja { background: #fff; }
   position: relative; margin-bottom: 12px; overflow: hidden;
 }
 .produto-foto .ilustracao { height: 66%; }
-.foto-produto { display: block; width: 84%; height: 84%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.25s ease; }
+.foto-produto { position: absolute; inset: 8%; display: block; width: 84%; height: 84%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.25s ease; }
 .produto:hover .foto-produto { transform: scale(1.04); }
 .selo { z-index: 1; }
 .selo { position: absolute; top: 10px; left: 10px; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
