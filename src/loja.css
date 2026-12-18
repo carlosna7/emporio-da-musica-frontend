@@ -7,7 +7,8 @@ body.tema-loja { background: #fff; }
   --verde-escuro: #156b44;
   min-height: 100vh;
 }
-.loja .container, .loja main > section, .loja .vantagens { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.loja main > section { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.loja main > .vantagens, .loja main > .loja-fisica { max-width: calc(1240px - 2 * clamp(16px, 3vw, 32px)); margin-left: auto; margin-right: auto; }
 
 /* Faixa de benefícios */
 .faixa {
@@ -105,7 +106,7 @@ body.tema-loja { background: #fff; }
 .vantagens {
   list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
   padding: 0; margin-top: 24px; margin-bottom: 0; border: 1px solid var(--borda); border-radius: 12px;
-  width: calc(100% - 2 * clamp(16px, 3vw, 32px)); max-width: calc(1240px - 2 * clamp(16px, 3vw, 32px));
+  width: calc(100% - 2 * clamp(16px, 3vw, 32px));
 }
 .vantagens li { display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px; }
 .vantagens li + li { border-left: 1px solid var(--borda); }
@@ -167,10 +168,10 @@ body.tema-loja { background: #fff; }
 .sem-resultado { padding: 48px 0; text-align: center; color: var(--tinta-2); }
 
 /* Loja física */
-.loja-fisica {
-  margin-top: 64px !important; background: var(--superficie); border-radius: 16px;
+.loja main > .loja-fisica { margin-top: 64px; }
+.loja-fisica { background: var(--superficie); border-radius: 16px;
   padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px;
-  width: calc(100% - 2 * clamp(16px, 3vw, 32px)); max-width: calc(1240px - 2 * clamp(16px, 3vw, 32px));
+  width: calc(100% - 2 * clamp(16px, 3vw, 32px));
 }
 .loja-fisica h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.03em; margin: 0 0 10px; }
 .loja-fisica p { color: var(--tinta-2); line-height: 1.6; margin: 0; max-width: 40ch; }
