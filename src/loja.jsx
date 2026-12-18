@@ -3,6 +3,7 @@ import { Clock, CreditCard, MapPin, MessageCircle, Phone, RotateCcw, Search, Tru
 import dados from './catalogo.json';
 import { Chat, perguntarAoEmilio } from './chat.jsx';
 import { Ilustracao } from './ilustracoes.jsx';
+import { FOTOS, fotoDe } from './fotos.js';
 
 const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const DESCONTO_PIX = 5;
@@ -72,13 +73,30 @@ function Selo({ produto }) {
   return null;
 }
 
+// Foto real do instrumento; se a imagem não carregar, volta para o desenho de traço.
+function FotoProduto({ produto, className = '' }) {
+  const [falhou, setFalhou] = useState(false);
+  const foto = fotoDe(produto);
+  if (falhou || !foto) return <Ilustracao categoria={produto.categoria} className={className} />;
+  return (
+    <img
+      className={`foto-produto ${className}`}
+      src={foto.url}
+      alt={produto.nome}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFalhou(true)}
+    />
+  );
+}
+
 function CartaoProduto({ produto, aoPerguntar }) {
   const disponivel = produto.status === 'active' && produto.estoque > 0;
   return (
     <article className="produto">
       <div className="produto-foto">
         <Selo produto={produto} />
-        <Ilustracao categoria={produto.categoria} />
+        <FotoProduto produto={produto} />
       </div>
       <p className="produto-cat">{produto.categoria}</p>
       <h3 className="produto-nome">{produto.nome}</h3>
@@ -195,7 +213,7 @@ export function Loja() {
           </div>
           <div className="vitrine-destaque">
             <p className="destaque-rotulo">Maior desconto da semana</p>
-            <Ilustracao categoria={destaque.categoria} className="destaque-desenho" />
+            <FotoProduto produto={destaque} className="destaque-desenho" />
             <h2>{destaque.nome}</h2>
             <Preco produto={destaque} grande />
           </div>
@@ -300,6 +318,15 @@ export function Loja() {
             <button onClick={() => perguntar('Como funciona a entrega?')}>Entrega</button>
           </div>
         </div>
+        <details className="rodape-creditos">
+          <summary>Créditos das fotos</summary>
+          <p>Fotos ilustrativas do Wikimedia Commons, usadas conforme a licença de cada uma. Não mostram o modelo exato à venda.</p>
+          <ul>
+            {Object.values(FOTOS).map((f) => (
+              <li key={f.url}><a href={f.pagina} target="_blank" rel="noreferrer">{decodeURIComponent(f.pagina.split('File:')[1]).replace(/_/g, ' ')}</a>, por {f.autor} ({f.licenca})</li>
+            ))}
+          </ul>
+        </details>
         <p className="rodape-aviso">
           Loja fictícia criada para demonstrar o Emilio, um agente de atendimento com IA. Produtos, preços e pedidos são dados de exemplo.
           Projeto de <a href="https://github.com/carlosna7" target="_blank" rel="noreferrer">Carlos Eduardo</a>.

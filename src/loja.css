@@ -5,6 +5,12 @@ body.tema-loja { background: #fff; }
   --borda: #e1e4eb;
   --verde: #1e8e5a;
   --verde-escuro: #156b44;
+  /* Madeira: tons de jacarandá e cedro, junto do azul-marinho */
+  --madeira: #6b4428;
+  --madeira-escura: #3f2716;
+  --madeira-media: #9a6b44;
+  --madeira-clara: #f5eee6;
+  --madeira-borda: #e6d8c8;
   min-height: 100vh;
 }
 .loja main > section { max-width: 1240px; margin-left: auto; margin-right: auto; }
@@ -13,10 +19,10 @@ body.tema-loja { background: #fff; }
 /* Faixa de benefícios */
 .faixa {
   display: flex; justify-content: center; gap: clamp(16px, 4vw, 48px); flex-wrap: wrap;
-  background: var(--tinta); color: #d7dbe6; font-size: 0.82rem; padding: 8px 16px;
+  background: var(--madeira-escura); color: #eadccb; font-size: 0.82rem; padding: 8px 16px;
 }
 .faixa span { display: inline-flex; align-items: center; gap: 6px; }
-.faixa svg { color: var(--latao); }
+.faixa svg { color: #d9b47a; }
 
 /* Cabeçalho */
 .topo { background: #fff; border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 20; }
@@ -55,7 +61,7 @@ body.tema-loja { background: #fff; }
   background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 12px 9px; font-weight: 700;
   font-size: 0.92rem; color: var(--tinta); white-space: nowrap;
 }
-.menu button:hover, .menu button.ativo { border-bottom-color: var(--latao); }
+.menu button:hover, .menu button.ativo { border-bottom-color: var(--madeira-media); }
 .menu .menu-ofertas { color: var(--jacaranda); }
 
 /* Vitrine */
@@ -91,11 +97,12 @@ body.tema-loja { background: #fff; }
 .botao-escuro:hover { background: #2b345a; }
 
 .vitrine-destaque {
-  border: 1px solid var(--borda); border-radius: 16px; padding: 22px 24px 26px; background: var(--superficie);
+  border: 1px solid var(--madeira-borda); border-radius: 16px; padding: 22px 24px 26px; background: var(--madeira-clara);
   display: flex; flex-direction: column;
 }
-.destaque-rotulo { font-weight: 700; color: var(--jacaranda); font-size: 0.9rem; margin: 0; }
-.destaque-desenho { height: 230px; margin: 6px auto 14px; }
+.destaque-rotulo { font-weight: 700; color: var(--madeira); font-size: 0.9rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; }
+.destaque-desenho { height: 260px; width: 100%; margin: 10px auto 16px; }
+img.destaque-desenho { object-fit: contain; mix-blend-mode: multiply; }
 .vitrine-destaque h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* Ilustrações de produto */
@@ -111,7 +118,7 @@ body.tema-loja { background: #fff; }
 }
 .vantagens li { display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px; }
 .vantagens li + li { border-left: 1px solid var(--borda); }
-.vantagens svg { color: var(--latao); flex: none; margin-top: 2px; }
+.vantagens svg { color: var(--madeira-media); flex: none; margin-top: 2px; }
 .vantagens strong { display: block; font-size: 0.95rem; }
 .vantagens span { font-size: 0.84rem; color: var(--tinta-2); }
 
@@ -119,15 +126,19 @@ body.tema-loja { background: #fff; }
 .bloco { padding: 48px clamp(16px, 3vw, 32px) 0; }
 .bloco-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .bloco-cabeca h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.03em; margin: 0; }
+.bloco-cabeca h2::before { content: ''; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--madeira-media); margin-bottom: 10px; }
 .bloco-cabeca p { margin: 0; color: var(--tinta-2); }
 
 .grade-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 20px; }
 .produto { display: flex; flex-direction: column; }
 .produto-foto {
-  background: var(--superficie); border-radius: 12px; aspect-ratio: 1 / 1; display: grid; place-items: center;
-  position: relative; margin-bottom: 12px;
+  background: var(--madeira-clara); border-radius: 12px; aspect-ratio: 1 / 1; display: grid; place-items: center;
+  position: relative; margin-bottom: 12px; overflow: hidden;
 }
 .produto-foto .ilustracao { height: 66%; }
+.foto-produto { display: block; width: 84%; height: 84%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.25s ease; }
+.produto:hover .foto-produto { transform: scale(1.04); }
+.selo { z-index: 1; }
 .selo { position: absolute; top: 10px; left: 10px; font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
 .selo-oferta { background: var(--jacaranda); color: #fff; }
 .selo-aviso { background: var(--latao-claro); color: var(--tinta); }
@@ -158,8 +169,8 @@ body.tema-loja { background: #fff; }
   width: 100%; display: flex; justify-content: space-between; background: none; border: 0; border-radius: 8px;
   padding: 9px 10px; text-align: left; font-size: 0.94rem;
 }
-.filtros button:hover { background: var(--superficie); }
-.filtros button.ativo { background: var(--tinta); color: #fff; }
+.filtros button:hover { background: var(--madeira-clara); }
+.filtros button.ativo { background: var(--madeira); color: #fff; }
 .filtro-total { color: inherit; opacity: 0.6; }
 .catalogo-barra { display: flex; justify-content: flex-end; margin-bottom: 18px; font-size: 0.9rem; color: var(--tinta-2); }
 .catalogo-barra select {
@@ -170,17 +181,17 @@ body.tema-loja { background: #fff; }
 
 /* Loja física */
 .loja main > .loja-fisica { margin-top: 64px; }
-.loja-fisica { background: var(--superficie); border-radius: 16px;
+.loja-fisica { background: var(--madeira); color: #fff; border-radius: 16px;
   padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px;
   width: calc(100% - 2 * clamp(16px, 3vw, 32px));
 }
 .loja-fisica h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.03em; margin: 0 0 10px; }
-.loja-fisica p { color: var(--tinta-2); line-height: 1.6; margin: 0; max-width: 40ch; }
+.loja-fisica p { color: #ecdccb; line-height: 1.6; margin: 0; max-width: 40ch; }
 .loja-fisica ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .loja-fisica li { display: flex; gap: 12px; }
-.loja-fisica svg { color: var(--latao); flex: none; margin-top: 2px; }
+.loja-fisica svg { color: #e3c08a; flex: none; margin-top: 2px; }
 .loja-fisica strong { display: block; font-size: 0.95rem; overflow-wrap: anywhere; }
-.loja-fisica span { font-size: 0.86rem; color: var(--tinta-2); }
+.loja-fisica span { font-size: 0.86rem; color: #e2cfbb; }
 
 /* Rodapé */
 .rodape-loja { background: var(--tinta); color: #c4c9dc; margin-top: 64px; padding: 48px clamp(16px, 3vw, 32px) 28px; }
@@ -193,6 +204,12 @@ body.tema-loja { background: #fff; }
 .rodape-colunas button:hover, .rodape-colunas > div > a:hover { color: #fff; }
 .rodape-aviso { max-width: 1240px; margin: 36px auto 0; padding-top: 20px; border-top: 1px solid #343d63; font-size: 0.82rem; }
 .rodape-aviso a { color: #fff; }
+.rodape-creditos { max-width: 1240px; margin: 28px auto 0; font-size: 0.8rem; color: #a9b0c8; }
+.rodape-creditos summary { cursor: pointer; color: #c4c9dc; font-weight: 700; }
+.rodape-creditos ul { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 32px; }
+.rodape-creditos li { margin-bottom: 4px; break-inside: avoid; }
+.rodape-creditos a { color: #dfe3ef; }
+@media (max-width: 720px) { .rodape-creditos ul { columns: 1; } }
 
 /* Balão de chat */
 .balao-chat { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
