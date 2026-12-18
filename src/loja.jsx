@@ -38,7 +38,8 @@ function Marca({ claro = false }) {
     <a href="/" className={'logo' + (claro ? ' logo-claro' : '')} aria-label="Empório da Música, página inicial">
       <svg viewBox="0 0 32 32" className="logo-simbolo" aria-hidden="true">
         <rect width="32" height="32" rx="8" />
-        <path d="M7 10h18" strokeWidth="1" /><path d="M7 16h18" strokeWidth="1.8" /><path d="M7 22h18" strokeWidth="2.6" />
+        <circle cx="16" cy="16" r="7.5" className="boca" />
+        <path d="M12.5 4v24" strokeWidth="1" /><path d="M16 4v24" strokeWidth="1.4" /><path d="M19.5 4v24" strokeWidth="1.8" />
       </svg>
       <span>Empório da Música</span>
     </a>

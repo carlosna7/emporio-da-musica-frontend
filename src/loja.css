@@ -28,7 +28,8 @@ body.tema-loja { background: #fff; }
 .logo span { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }
 .logo-simbolo { width: 34px; height: 34px; flex: none; }
 .logo-simbolo rect { fill: var(--tinta); }
-.logo-simbolo path { stroke: var(--latao); stroke-linecap: round; }
+.logo-simbolo path { stroke: #e7eaf2; }
+.logo-simbolo .boca { fill: var(--latao); }
 .logo-claro span { color: #fff; }
 .logo-claro .logo-simbolo rect { fill: #2b345a; }
 
@@ -242,6 +243,7 @@ body.tema-loja { background: #fff; }
   .loja-fisica, .rodape-colunas { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
+  .vitrine-texto::after { display: none; }
   .topo-linha { grid-template-columns: 1fr auto; }
   .busca { grid-column: 1 / -1; grid-row: 2; max-width: none; }
   .topo-acoes span { display: none; }
