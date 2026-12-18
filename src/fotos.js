@@ -44,12 +44,6 @@ export const FOTOS = {
     "licenca": "CC BY-SA 2.5",
     "pagina": "https://commons.wikimedia.org/wiki/File:Martin_HD28.jpg"
   },
-  "ovation": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ovation.jpg",
-    "autor": "Jaywodan",
-    "licenca": "Domínio público",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Ovation.jpg"
-  },
   "strat": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Fender_Stratocaster_004-2.jpg/500px-Fender_Stratocaster_004-2.jpg",
     "autor": "Stra2caster e Atlantictire",
@@ -136,7 +130,6 @@ export function chaveDaFoto(produto) {
     default: {
       const eletrico = nome.includes('elétrico');
       if (nome.includes('nylon') || nome.includes('7 cordas')) return eletrico ? 'classico2' : alterna(produto.id, ['classico', 'classico2']);
-      if (eletrico) return 'ovation';
       return 'hd28';
     }
   }
