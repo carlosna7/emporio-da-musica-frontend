@@ -94,7 +94,7 @@ a { color: inherit; }
 .nova:disabled { opacity: 0.45; }
 
 /* Seis cordas: separam o cabeçalho da conversa e vibram quando chega uma resposta */
-.cordas { display: block; width: 100%; height: 44px; background: var(--tinta); flex: none; }
+.cordas { display: block; width: 100%; height: 64px; padding: 0 22px; background: var(--tinta); flex: none; }
 .cordas line { stroke: var(--latao); stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
 .cordas line:nth-child(-n + 2) { stroke: #d7dbe6; }
 .cordas.vibrando line { animation: vibrar 0.8s ease-out; }

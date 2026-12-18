@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { ArrowUp, BookOpen, Github, Headset, Package, RotateCcw, Search, Tag } from 'lucide-react';
 import './style.css';
 
-const REPO_AGENTE = 'https://github.com/carlosna7/chatbot-ai';
+// O GitHub redireciona o endereço antigo depois que o repositório muda de nome.
+const REPO_AGENTE = 'https://github.com/carlosna7/emporio-da-musica-backend';
 const REPO_INTERFACE = 'https://github.com/carlosna7/emporio-da-musica-frontend';
 
 const SUGESTOES = [
@@ -87,11 +88,11 @@ function Bastidores({ ferramentas = [], uso }) {
 }
 
 function Cordas({ vibrando }) {
-  const espessuras = [1, 1.3, 1.7, 2.2, 2.8, 3.4];
+  const espessuras = [0.8, 1.1, 1.5, 2, 2.5, 3];
   return (
-    <svg className={'cordas' + (vibrando ? ' vibrando' : '')} viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+    <svg className={'cordas' + (vibrando ? ' vibrando' : '')} viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
       {espessuras.map((e, i) => (
-        <line key={i} x1="0" x2="600" y1={5 + i * 6.8} y2={5 + i * 6.8} strokeWidth={e} style={{ animationDelay: `${i * 35}ms` }} />
+        <line key={i} x1="0" x2="600" y1={8 + i * 9.6} y2={8 + i * 9.6} strokeWidth={e} vectorEffect="non-scaling-stroke" style={{ animationDelay: `${i * 35}ms` }} />
       ))}
     </svg>
   );
@@ -132,7 +133,7 @@ function Chat({ entradaRef }) {
       if (!r.ok) throw new Error(String(r.status));
       const d = await r.json();
       setConversa((c) => ({
-        mensagens: [...c.mensagens, { de: 'emilio', texto: d.resposta, ferramentas: d.ferramentas, uso: d.uso }],
+        mensagens: [...c.mensagens, { de: 'emilio', texto: d.resposta, ferramentas: d.ferramentas, uso: d.uso, erro: d.status === 'erro_llm' }],
         historico: [...c.historico, ...d.historico],
         conversaId: d.conversa_id,
       }));
